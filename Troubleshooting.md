@@ -7,6 +7,26 @@ Every BeamNG quality preset, Ultra too, turns screen-space reflections off. Turn
 picking a preset; ray tracing comes back by itself. Keep **ambient occlusion** and **dynamic reflections** on as well:
 without them those parts keep the game's own look, and the game shows a note saying so.
 
+## "Z12 Rays ray tracing needs the game's Vulkan renderer"
+
+The game is running on Direct3D, which is Windows' default, and Z12 Rays works only with the game's Vulkan renderer.
+Start the game with "Launch (Vulkan renderer)" in the BeamNG.drive launcher, or add `-gfx vk` to its Steam launch
+options (BeamNG.drive > Properties > Launch options).
+
+## "Z12 Rays ray tracing has not started on this PC"
+
+The game is on Vulkan, but three minutes after the level loaded the ray tracing still had not reported, so the layer is
+not running. The usual causes:
+
+- **Windows, game started as administrator:** run `install.bat` as administrator too.
+- **Antivirus:** it may have removed or blocked `VkLayer_Z12RAYS.dll` or `z12rays-rt.dll` in `%LOCALAPPDATA%\z12rays`.
+  Allow that folder and run the installer again.
+- **The install did not finish:** run the installer again and read what it prints.
+- **The GPU has no Vulkan ray queries** (`VK_KHR_ray_query`): see [Requirements](Installation#requirements).
+- **Linux with Flatpak or Snap Steam:** their sandbox may not see the layer in your home folder.
+
+If none of these fit, see [Reporting bugs](Reporting-bugs) and include the log.
+
 ## The game looks the same as before
 
 - **For about a minute after a level loads** this is normal after an install or a driver update: the ray-tracing
